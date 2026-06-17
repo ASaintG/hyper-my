@@ -1,4 +1,4 @@
-# Luis Mendoza - Dotfiles
+#- Dotfiles
 
 These are a collection of personal scripts and configs I have collected over the years, I use them to maintain a standard environment across my machines. Feel free to copy, clone, take inspiration, or do whatever you want with them.
 
@@ -21,8 +21,6 @@ This scripts assumes you have the following installed:
 This configs can be used on Linux and/or macOS. The linux configs also support Hyprland, but can be used on Gnome or KDE as well.
 
 Linux with Hyprland
-
-![Screenshot](./screenshot.png)
 
 ## Quick Setup
 
