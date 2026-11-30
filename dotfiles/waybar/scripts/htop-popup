@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+match='class:^com.saintdev.htop$'
+is_open() { hyprctl clients | grep -q 'class: com.saintdev.htop'; }
+
+case "${1:-open}" in
+  close)
+    hyprctl dispatch closewindow "$match"
+    ;;
+  *)
+    if is_open; then
+      hyprctl dispatch focuswindow "$match"
+    else
+      hyprctl dispatch exec '[float;size 1100 700;center] ghostty --class=com.saintdev.htop --title=htop --confirm-close-surface=false -e htop'
+    fi
+    ;;
+esac

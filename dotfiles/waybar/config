@@ -23,7 +23,8 @@
         "backlight",
         "battery",
         "battery#bat2",
-        "clock"
+        "clock",
+        "custom/power"
     ],
     "include": [
 		"~/.config/waybar/modules.json"

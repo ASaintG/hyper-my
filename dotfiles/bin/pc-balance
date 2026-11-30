@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Perfil balance: rendimiento sostenido recomendado (2.4 GHz, sin turbo, 15 W)
+exec "$(dirname "$(readlink -f "$0")")/pc-mode" balance "$@"

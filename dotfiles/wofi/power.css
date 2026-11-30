@@ -1,0 +1,42 @@
+window {
+  background-color: transparent;
+}
+
+#outer-box {
+  background-color: rgba(24, 25, 37, 0.96);
+  border: 1px solid rgba(122, 162, 247, 0.35);
+  border-radius: 18px;
+  padding: 10px;
+}
+
+#input,
+#scroll {
+  background: transparent;
+}
+
+#inner-box {
+  background: transparent;
+}
+
+#entry {
+  background-color: rgba(30, 30, 46, 0.9);
+  border: 1px solid rgba(88, 91, 112, 0.6);
+  border-radius: 12px;
+  margin: 4px 2px;
+  padding: 10px 14px;
+}
+
+#entry:selected {
+  background-color: rgba(137, 180, 250, 0.18);
+  border-color: rgba(137, 180, 250, 0.8);
+}
+
+#text {
+  color: #cdd6f4;
+  font-family: "CaskaydiaMono Nerd Font Propo";
+  font-size: 15px;
+}
+
+#text:selected {
+  color: #ffffff;
+}

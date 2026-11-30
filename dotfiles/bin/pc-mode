@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Perfiles de energia para ThinkPad T470 / i5-6300U (intel_pstate + HWP + RAPL)
+# El T470 limita por firmware el TCC offset a 25 (throttle ~75 C) y el PL1 viene
+# en 25 W, por eso el turbo sube la temperatura y luego baja el rendimiento.
+# Estos perfiles buscan un punto sostenido en vez de picos que acaban throttleando.
+set -euo pipefail
+
+CPUFREQ=/sys/devices/system/cpu/cpufreq
+PSTATE=/sys/devices/system/cpu/intel_pstate
+RAPL=/sys/class/powercap/intel-rapl:0
+
+die() { printf 'pc-mode: %s\n' "$*" >&2; exit 1; }
+
+[ "$#" -ge 1 ] || die "uso: pc-mode {frio|balance|turbo|status}"
+
+# Re-ejecutar con privilegios. Con regla sudo NOPASSWD (modulo nix) no pide nada.
+if [ "$(id -u)" -ne 0 ]; then
+  if sudo -n "$0" "$@" 2>/dev/null; then
+    exit 0
+  fi
+  exec sudo "$0" "$@"
+fi
+
+write() {
+  local file="$1" value="$2"
+  [ -e "$file" ] || return 0
+  printf '%s' "$value" > "$file" 2>/dev/null || true
+}
+
+set_turbo() { write "$PSTATE/no_turbo" "$1"; }
+
+set_rapl() {
+  write "$RAPL/constraint_0_power_limit_uw" "$1"
+  write "$RAPL/constraint_1_power_limit_uw" "$1"
+}
+
+set_policies() {
+  local epp="$1" max="$2" gov="$3" p
+  for p in "$CPUFREQ"/policy*; do
+    [ -d "$p" ] || continue
+    write "$p/scaling_governor" "$gov"
+    write "$p/energy_performance_preference" "$epp"
+    write "$p/scaling_max_freq" "$max"
+  done
+}
+
+show() {
+  local p="$CPUFREQ/policy0" temp
+  printf 'perfil   : %s\n' "$1"
+  printf 'epp      : %s\n' "$(cat "$p/energy_performance_preference" 2>/dev/null)"
+  printf 'governor : %s\n' "$(cat "$p/scaling_governor" 2>/dev/null)"
+  printf 'max_freq : %s kHz\n' "$(cat "$p/scaling_max_freq" 2>/dev/null)"
+  printf 'no_turbo : %s\n' "$(cat "$PSTATE/no_turbo" 2>/dev/null)"
+  printf 'pl1      : %s uW\n' "$(cat "$RAPL/constraint_0_power_limit_uw" 2>/dev/null)"
+  temp=$(cat /sys/class/thermal/thermal_zone2/temp 2>/dev/null || true)
+  [ -n "$temp" ] && printf 'pkg_temp : %s C\n' "$((temp / 1000))"
+}
+
+case "$1" in
+  frio)
+    set_turbo 1
+    set_rapl 8000000
+    set_policies power 1600000 powersave
+    show "frio (1.6 GHz, sin turbo, 8 W)"
+    ;;
+  balance)
+    set_turbo 1
+    set_rapl 15000000
+    set_policies balance_performance 2400000 powersave
+    show "balance (2.4 GHz, sin turbo, 15 W)"
+    ;;
+  turbo)
+    set_turbo 0
+    set_rapl 25000000
+    set_policies performance 3000000 powersave
+    show "turbo (3.0 GHz, turbo on, 25 W)"
+    ;;
+  status)
+    show "actual"
+    ;;
+  *)
+    die "modo desconocido: $1 (usa frio|balance|turbo|status)"
+    ;;
+esac

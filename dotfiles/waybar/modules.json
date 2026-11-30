@@ -49,18 +49,24 @@
   },
   "cpu": {
     "format": "  {usage}%",
-    "tooltip": true
+    "tooltip": true,
+    "on-click": "$HOME/.config/waybar/scripts/htop-popup",
+    "on-click-right": "$HOME/.config/waybar/scripts/htop-popup close"
   },
   "memory": {
     "format": "  {}%",
-    "tooltip": true
+    "tooltip": true,
+    "on-click": "$HOME/.config/waybar/scripts/htop-popup",
+    "on-click-right": "$HOME/.config/waybar/scripts/htop-popup close"
   },
   "temperature": {
     "interval": 10,
     "hwmon-path": "/sys/devices/platform/coretemp.0/hwmon/hwmon4/temp1_input",
     "critical-threshold": 100,
     "format-critical": " {temperatureC}",
-    "format": " {temperatureC}°C"
+    "format": " {temperatureC}°C",
+    "on-click": "$HOME/.config/waybar/scripts/htop-popup",
+    "on-click-right": "$HOME/.config/waybar/scripts/htop-popup close"
   },
   "hyprland/language": {
     "format": "  {}",
@@ -90,5 +96,10 @@
     "format": "{:%H:%M | %e %b} ",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
     "format-alt": "{:%Y-%m-%d}"
+  },
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip": false,
+    "on-click": "$HOME/.config/waybar/scripts/power-menu"
   }
 }

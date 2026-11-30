@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Perfil frio: silencioso y fresco (1.6 GHz, sin turbo, 8 W)
+exec "$(dirname "$(readlink -f "$0")")/pc-mode" frio "$@"

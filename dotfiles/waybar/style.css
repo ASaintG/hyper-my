@@ -105,3 +105,14 @@ window#waybar {
 #custom-arch:hover {
     color: #1793d1;
 }
+
+#custom-power {
+    padding: 0 8px;
+    border-radius: 15px;
+    font-family: "CaskaydiaMono Nerd Font";
+    font-size: 18px;
+}
+#custom-power:hover {
+    background: rgba(26, 27, 38, 0.9);
+    color: #f38ba8;
+}
